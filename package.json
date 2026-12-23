@@ -1,0 +1,11 @@
+{
+  "name": "crowzero-shuffle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Crowzero clan SF Legends team shuffler, tournament bracket, map rotation, spinning wheel, and Match Up tracker.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 4173"
+  }
+}

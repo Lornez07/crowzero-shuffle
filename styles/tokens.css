@@ -1,0 +1,59 @@
+:root {
+  /* Palette extracted directly from the Crowzero emblem */
+  --bg-obsidian: #08090c;
+  --bg-deep: #0b0d12;
+  --surface-feather: #11141a;
+  --surface-iron: #181c23;
+  --surface-elevated: #1e232c;
+  --surface-hover: #242a35;
+
+  --border-steel: rgba(196, 206, 218, 0.13);
+  --border-strong: rgba(196, 206, 218, 0.27);
+  --border-frost: rgba(140, 236, 255, 0.42);
+
+  --text-silver: #e9eef4;
+  --text-soft: #bdc6d2;
+  --text-muted: #8b96a5;
+  --text-dim: #646f7e;
+
+  --accent-frost: #8cecff;
+  --accent-frost-mid: #4fb3c8;
+  --accent-frost-soft: rgba(140, 236, 255, 0.11);
+  --accent-bone: #d8d0bd;
+  --accent-bone-soft: rgba(216, 208, 189, 0.12);
+  --accent-emerald: #5fd1a5;
+  --accent-emerald-soft: rgba(95, 209, 165, 0.13);
+  --accent-crimson: #e0636e;
+  --accent-crimson-soft: rgba(224, 99, 110, 0.14);
+
+  /* SF Legends role tones */
+  --role-sniper: #8cecff;
+  --role-t1: #e0c98d;
+  --role-t2: #c6d0dc;
+  --role-t3: #7fa6b8;
+  --role-t4: #9298a4;
+
+  /* Typography */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-ui: 'Rajdhani', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Spacing */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.36);
+  --shadow-elevated: 0 22px 48px rgba(0, 0, 0, 0.56);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms var(--ease);
+  --t-med: 240ms var(--ease);
+
+  /* Layout */
+  --header-h: 68px;
+  --bottom-nav-h: 66px;
+  --max-w: 1220px;
+}

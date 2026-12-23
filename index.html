@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08090c" />
+    <title>Crowzero Shuffle — SF Legends Clan Arena</title>
+    <meta
+      name="description"
+      content="Crowzero clan SF Legends team shuffler, balanced 5v5 and quick random squads, elimination bracket, rotating map pool, spinning wheel, and Match Up cup tracker."
+    />
+    <meta property="og:title" content="Crowzero Shuffle — SF Legends Clan Arena" />
+    <meta
+      property="og:description"
+      content="Balanced 5v5 & random team shuffler, bracket generator, map pool rotation, wheel picker, and PNG card export for the Crowzero clan."
+    />
+    <meta property="og:image" content="./assets/crowzero-logo.jpg" />
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="apple-touch-icon" href="./assets/icon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="#arena" class="brand" id="brand-home">
+          <img
+            src="./assets/crowzero-logo.jpg"
+            alt="Crowzero clan emblem"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <span class="brand-title" aria-label="Crowzero">CROW<span aria-hidden="true">Z</span>ERO</span>
+            <span class="brand-subtitle">SF Legends Shuffle</span>
+          </div>
+        </a>
+
+        <nav class="top-nav" aria-label="Primary navigation" id="top-nav"></nav>
+
+        <div class="save-indicator" id="save-indicator" title="Saved locally in this browser">
+          <span class="save-dot"></span>
+          <span class="save-label">Saved locally</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main" id="app-root" tabindex="-1"></main>
+
+    <footer class="app-footer">
+      <span>CROWZERO CLAN • SF LEGENDS SHUFFLE ARENA</span>
+      <span>100% client-side • Data saved on this device</span>
+    </footer>
+
+    <nav class="bottom-nav" aria-label="Mobile navigation" id="bottom-nav"></nav>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
