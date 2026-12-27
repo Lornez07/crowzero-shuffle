@@ -4,12 +4,12 @@ import { confirmDialog } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
 
 const WHEEL_PALETTE = [
-  '#16212a', // glacial slate
-  '#1d222c', // forged iron
-  '#232018', // bone charcoal
-  '#131922', // obsidian blue-steel
-  '#252b36', // weathered steel
-  '#192931', // mist teal dark
+  '#221438', // royal violet
+  '#17101f', // obsidian
+  '#2a2018', // crown-gold charcoal
+  '#241636', // deep amethyst
+  '#1b1426', // dusk purple
+  '#261c2f', // smoked violet
 ];
 
 export function renderWheelView(container) {
@@ -38,18 +38,18 @@ export function renderWheelView(container) {
     // Outer forged ring
     ctx.beginPath();
     ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
-    ctx.fillStyle = '#0c0f14';
+    ctx.fillStyle = '#0d0915';
     ctx.fill();
     ctx.lineWidth = 2;
-    ctx.strokeStyle = 'rgba(196, 206, 218, 0.28)';
+    ctx.strokeStyle = 'rgba(214, 192, 246, 0.28)';
     ctx.stroke();
 
     if (names.length === 0) {
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fillStyle = '#13171f';
+      ctx.fillStyle = '#140d1f';
       ctx.fill();
-      ctx.fillStyle = '#8b96a5';
+      ctx.fillStyle = '#9a8eb0';
       ctx.font = '600 16px Rajdhani, system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -69,14 +69,14 @@ export function renderWheelView(container) {
       ctx.fillStyle = WHEEL_PALETTE[i % WHEEL_PALETTE.length];
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(196, 206, 218, 0.22)';
+      ctx.strokeStyle = 'rgba(214, 192, 246, 0.2)';
       ctx.lineWidth = 1.25;
       ctx.stroke();
 
-      // Subtle icy-cyan or bone outer tick arc
+      // Subtle violet or crown-gold outer tick arc
       ctx.beginPath();
       ctx.arc(cx, cy, r - 2, start + 0.015, end - 0.015);
-      ctx.strokeStyle = i % 2 === 0 ? 'rgba(140, 236, 255, 0.65)' : 'rgba(216, 208, 189, 0.48)';
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(182, 120, 255, 0.75)' : 'rgba(230, 189, 122, 0.6)';
       ctx.lineWidth = 3.5;
       ctx.stroke();
 
@@ -86,7 +86,7 @@ export function renderWheelView(container) {
       ctx.rotate(start + slice / 2);
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#e9eef4';
+      ctx.fillStyle = '#f1ebf8';
       const fontSize = names.length > 18 ? 11 : names.length > 10 ? 13 : 15;
       ctx.font = `700 ${fontSize}px Rajdhani, system-ui, sans-serif`;
       const raw = names[i];
@@ -98,13 +98,13 @@ export function renderWheelView(container) {
     // Center hub
     ctx.beginPath();
     ctx.arc(cx, cy, 28, 0, Math.PI * 2);
-    ctx.fillStyle = '#090b0f';
+    ctx.fillStyle = '#07050b';
     ctx.fill();
     ctx.lineWidth = 2.5;
-    ctx.strokeStyle = '#8cecff';
+    ctx.strokeStyle = '#b678ff';
     ctx.stroke();
 
-    ctx.fillStyle = '#e9eef4';
+    ctx.fillStyle = '#f1ebf8';
     ctx.font = '700 13px Cinzel, Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -120,12 +120,12 @@ export function renderWheelView(container) {
       <div class="stack">
         <div class="page-head">
           <div class="page-title-group">
-            <span class="page-eyebrow">Crowzero Clan • Module C</span>
+            <span class="page-eyebrow">Crowzero Clan</span>
             <h1 class="page-title">Captain &amp; Tiebreaker Wheel</h1>
             <p class="page-desc">Spin to pick captains, map tiebreakers, MVP shoutouts, or first-pick sides.</p>
           </div>
           <div class="head-actions">
-            <span class="badge badge-frost">Entries: ${wheel.names.length}</span>
+            <span class="badge badge-violet">Entries: ${wheel.names.length}</span>
             <span class="badge">Spins: ${wheel.history.length}</span>
           </div>
         </div>
@@ -151,7 +151,7 @@ export function renderWheelView(container) {
               wheel.lastWinner
                 ? `
                 <div class="wheel-winner-box ${wheel.highlightWinner ? 'flash' : ''}" id="wheel-winner-box">
-                  <div class="field-label" style="color:var(--accent-frost);">Selected Winner</div>
+                  <div class="field-label" style="color:var(--accent-violet);">Selected Winner</div>
                   <div style="font-family:var(--font-display);font-size:1.65rem;font-weight:700;color:var(--text-silver);margin-top:2px;">
                     ${escapeHtml(wheel.lastWinner)}
                   </div>
@@ -169,7 +169,7 @@ export function renderWheelView(container) {
                   <button type="button" class="btn btn-xs" id="btn-wheel-import-roster" ${activeRosterCount === 0 ? 'disabled' : ''}>
                     Import Active (${activeRosterCount})
                   </button>
-                  <button type="button" class="btn btn-xs btn-bone" id="btn-wheel-import-squads" ${arena.teams.length === 0 ? 'disabled' : ''}>
+                  <button type="button" class="btn btn-xs btn-gold" id="btn-wheel-import-squads" ${arena.teams.length === 0 ? 'disabled' : ''}>
                     Import Squads
                   </button>
                 </div>

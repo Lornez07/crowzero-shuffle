@@ -82,7 +82,7 @@ export function renderArenaView(container, { navigate }) {
         bracket.championId && (champTeam || champion)
           ? `
           <div class="champion-banner">
-            <img src="./assets/crowzero-logo.jpg" alt="Champion" class="champion-logo" />
+            <img src="./assets/CROWZERO-LOGO.png" alt="Crowzero clan crest" class="champion-logo" />
             <div>
               <div class="champion-title">Crowzero Arena Champion</div>
               <div class="champion-name">${escapeHtml((champTeam || champion).name)}</div>
@@ -116,7 +116,7 @@ export function renderArenaView(container, { navigate }) {
       <div class="stack">
         <div class="page-head">
           <div class="page-title-group">
-            <span class="page-eyebrow">Crowzero Clan • Modules A, B &amp; E</span>
+            <span class="page-eyebrow">Crowzero Clan</span>
             <h1 class="page-title">Shuffle Arena</h1>
             <p class="page-desc">Shuffle balanced 5v5 or flexible random squads, run brackets, rotate SF Legends maps, and share lineups.</p>
           </div>
@@ -216,9 +216,9 @@ export function renderArenaView(container, { navigate }) {
             `
               : `
               <div class="row" style="gap:10px;">
-                <span class="badge badge-frost">Active: ${activePlayers.length}</span>
-                <span class="badge ${maxBalanced >= 2 ? 'badge-emerald' : 'badge-bone'}">Max 5v5 Squads: ${maxBalanced}</span>
-                <span class="panel-sub">1 Sniper + 1 TIER 1 + 1 TIER 2 + 1 TIER 3 + 1 TIER 4 per squad (STR 30).</span>
+                <span class="badge badge-violet">Active: ${activePlayers.length}</span>
+                <span class="badge ${maxBalanced >= 2 ? 'badge-emerald' : 'badge-gold'}">Max 5v5 Squads: ${maxBalanced}</span>
+                <span class="panel-sub">1 Sniper + 1 TIER 1 + 1 TIER 2 + 1 TIER 3 + 1 TIER 4 per squad.</span>
               </div>
             `
           }
@@ -257,13 +257,13 @@ export function renderArenaView(container, { navigate }) {
                   <span class="badge">${arena.mode === 'balanced' ? 'Balanced 5v5' : 'Quick Random'}</span>
                   ${
                     arena.lastRepeatAvoided === true
-                      ? `<span class="badge badge-frost">Fresh pairings</span>`
+                      ? `<span class="badge badge-violet">Fresh pairings</span>`
                       : ''
                   }
                 </div>
                 <div class="row">
                   <button type="button" class="btn btn-sm" id="btn-copy-teams">Copy for GC</button>
-                  <button type="button" class="btn btn-bone btn-sm" id="btn-png-teams">Download PNG</button>
+                  <button type="button" class="btn btn-gold btn-sm" id="btn-png-teams">Download PNG</button>
                   <button type="button" class="btn btn-sm" id="btn-send-wheel">Send to Wheel</button>
                 </div>
               </div>
@@ -284,7 +284,7 @@ export function renderArenaView(container, { navigate }) {
                         />
                         ${
                           arena.mode === 'balanced' && team.strength
-                            ? `<span class="badge badge-frost">STR ${team.strength}</span>`
+                            ? `<span class="badge badge-violet">STR ${team.strength}</span>`
                             : `<span class="badge">${team.members.length}p</span>`
                         }
                       </div>
@@ -314,14 +314,14 @@ export function renderArenaView(container, { navigate }) {
                   ? `
                   <div class="bench-tray">
                     <div class="row-between" style="margin-bottom:8px;">
-                      <span class="field-label" style="color:var(--accent-bone);">Bench / Subs (${arena.bench.length})</span>
+                      <span class="field-label" style="color:var(--accent-gold);">Bench / Subs (${arena.bench.length})</span>
                     </div>
                     <div class="pill-bar">
                       ${arena.bench
                         .map(
                           (p) => `
-                          <span class="badge badge-bone">
-                            <span class="role-dot" style="background:${ROLE_COLORS[p.role] || '#d8d0bd'}"></span>
+                          <span class="badge badge-gold">
+                            <span class="role-dot" style="background:${ROLE_COLORS[p.role] || '#e6bd7a'}"></span>
                             ${escapeHtml(p.name)}
                           </span>
                         `
@@ -349,7 +349,7 @@ export function renderArenaView(container, { navigate }) {
               <h2 class="panel-title">Step 2 — Elimination Bracket</h2>
               <p class="panel-sub">Click a squad inside any match to toggle the winner. BYEs auto-advance top seeds.</p>
             </div>
-            <button type="button" class="btn ${hasTeams ? 'btn-bone' : ''} btn-sm" id="btn-gen-bracket" ${arena.teams.length < 2 ? 'disabled' : ''}>
+            <button type="button" class="btn ${hasTeams ? 'btn-gold' : ''} btn-sm" id="btn-gen-bracket" ${arena.teams.length < 2 ? 'disabled' : ''}>
               ${hasBracket ? 'Regenerate Bracket' : 'Generate Bracket'}
             </button>
           </div>
@@ -418,7 +418,7 @@ export function renderArenaView(container, { navigate }) {
                               ${s.maps
                                 .map(
                                   (m, idx) =>
-                                    `<span class="badge badge-frost">G${idx + 1}: ${escapeHtml(m)}</span>`
+                                    `<span class="badge badge-violet">G${idx + 1}: ${escapeHtml(m)}</span>`
                                 )
                                 .join('')}
                             </div>

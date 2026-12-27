@@ -134,7 +134,7 @@ export async function exportTeamCardPNG({
   mode = 'balanced',
   schedule = [],
   createdAt = null,
-  logoSrc = './assets/crowzero-logo.jpg',
+  logoSrc = './assets/CROWZERO-LOGO.png',
 }) {
   const W = 1200;
   const pad = 48;
@@ -167,21 +167,21 @@ export async function exportTeamCardPNG({
 
   // Obsidian backdrop gradient
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#07080b');
-  bg.addColorStop(0.45, '#0e1116');
-  bg.addColorStop(1, '#080a0e');
+  bg.addColorStop(0, '#07040c');
+  bg.addColorStop(0.45, '#130c1f');
+  bg.addColorStop(1, '#090611');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle cyan atmospheric mist behind logo
+  // Subtle violet atmospheric mist behind logo
   const glow = ctx.createRadialGradient(130, 128, 10, 130, 128, 280);
-  glow.addColorStop(0, 'rgba(140, 236, 255, 0.16)');
-  glow.addColorStop(1, 'rgba(140, 236, 255, 0)');
+  glow.addColorStop(0, 'rgba(160, 92, 255, 0.2)');
+  glow.addColorStop(1, 'rgba(160, 92, 255, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, 320);
 
   // Outer forged silver border
-  ctx.strokeStyle = 'rgba(196, 206, 218, 0.2)';
+  ctx.strokeStyle = 'rgba(214, 192, 246, 0.2)';
   ctx.lineWidth = 2;
   drawRoundedRect(ctx, 18, 18, W - 36, H - 36, 18);
   ctx.stroke();
@@ -198,7 +198,7 @@ export async function exportTeamCardPNG({
     ctx.drawImage(logo, logoX, logoY, logoSize, logoSize);
     ctx.restore();
 
-    ctx.strokeStyle = 'rgba(140, 236, 255, 0.45)';
+    ctx.strokeStyle = 'rgba(230, 189, 122, 0.55)';
     ctx.lineWidth = 2;
     drawRoundedRect(ctx, logoX, logoY, logoSize, logoSize, 16);
     ctx.stroke();
@@ -206,25 +206,25 @@ export async function exportTeamCardPNG({
 
   // Title text
   const textX = logoX + logoSize + 30;
-  ctx.fillStyle = '#8cecff';
+  ctx.fillStyle = '#e6bd7a';
   ctx.font = '700 18px Rajdhani, system-ui, sans-serif';
   ctx.fillText('SF LEGENDS CLAN ARENA', textX, logoY + 34);
 
-  ctx.fillStyle = '#e7ecf2';
+  ctx.fillStyle = '#f1ebf8';
   ctx.font = '700 54px Cinzel, Georgia, serif';
   ctx.fillText('CROWZERO', textX, logoY + 88);
 
   const modeLabel = mode === 'balanced' ? 'ROLE-BALANCED 5V5' : 'QUICK RANDOM SQUADS';
-  ctx.fillStyle = '#8f9aa8';
+  ctx.fillStyle = '#9a8eb0';
   ctx.font = '600 20px Rajdhani, system-ui, sans-serif';
   ctx.fillText(`${modeLabel}  •  ${formatDateStamp(createdAt).toUpperCase()}`, textX, logoY + 122);
 
   // Divider line
   const divY = pad + headerH - 12;
   const divGrad = ctx.createLinearGradient(pad, divY, W - pad, divY);
-  divGrad.addColorStop(0, 'rgba(140, 236, 255, 0.6)');
-  divGrad.addColorStop(0.5, 'rgba(196, 206, 218, 0.28)');
-  divGrad.addColorStop(1, 'rgba(196, 206, 218, 0.05)');
+  divGrad.addColorStop(0, 'rgba(230, 189, 122, 0.65)');
+  divGrad.addColorStop(0.5, 'rgba(214, 192, 246, 0.28)');
+  divGrad.addColorStop(1, 'rgba(214, 192, 246, 0.05)');
   ctx.fillStyle = divGrad;
   ctx.fillRect(pad, divY, W - pad * 2, 2);
 
@@ -239,21 +239,21 @@ export async function exportTeamCardPNG({
       if (!team) continue;
       const x = pad + c * (cardW + colGap);
 
-      ctx.fillStyle = '#12151b';
+      ctx.fillStyle = '#150f20';
       drawRoundedRect(ctx, x, curY, cardW, h, 14);
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(196, 206, 218, 0.16)';
+      ctx.strokeStyle = 'rgba(214, 192, 246, 0.16)';
       ctx.lineWidth = 1.5;
       drawRoundedRect(ctx, x, curY, cardW, h, 14);
       ctx.stroke();
 
       // Top accent bar
-      ctx.fillStyle = c % 2 === 0 ? '#8cecff' : '#d8d0bd';
+      ctx.fillStyle = c % 2 === 0 ? '#b678ff' : '#e6bd7a';
       ctx.fillRect(x + 18, curY, 64, 3);
 
       // Squad title
-      ctx.fillStyle = '#e7ecf2';
+      ctx.fillStyle = '#f1ebf8';
       ctx.font = '700 28px Rajdhani, system-ui, sans-serif';
       ctx.fillText(team.name, x + 22, curY + 42);
 
@@ -261,21 +261,21 @@ export async function exportTeamCardPNG({
         const badgeText = `STR ${team.strength}`;
         ctx.font = '700 18px "JetBrains Mono", monospace';
         const tw = ctx.measureText(badgeText).width + 22;
-        ctx.fillStyle = 'rgba(140, 236, 255, 0.12)';
+        ctx.fillStyle = 'rgba(182, 120, 255, 0.16)';
         drawRoundedRect(ctx, x + cardW - tw - 20, curY + 18, tw, 30, 6);
         ctx.fill();
-        ctx.fillStyle = '#8cecff';
+        ctx.fillStyle = '#c79bff';
         ctx.fillText(badgeText, x + cardW - tw - 9, curY + 39);
       }
 
       // Members
       let my = curY + 66;
       for (const m of team.members || []) {
-        ctx.fillStyle = '#191d24';
+        ctx.fillStyle = '#1e1529';
         drawRoundedRect(ctx, x + 18, my, cardW - 36, 34, 7);
         ctx.fill();
 
-        const roleColor = ROLE_COLORS[m.role] || '#8f9aa8';
+        const roleColor = ROLE_COLORS[m.role] || '#9a8eb0';
         const shortRole = ROLE_SHORT[m.role] || 'PLY';
 
         ctx.fillStyle = roleColor;
@@ -283,7 +283,7 @@ export async function exportTeamCardPNG({
         ctx.arc(x + 34, my + 17, 4.5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#e7ecf2';
+        ctx.fillStyle = '#f1ebf8';
         ctx.font = '600 19px Inter, system-ui, sans-serif';
         ctx.fillText(m.name, x + 48, my + 23);
 
@@ -302,17 +302,17 @@ export async function exportTeamCardPNG({
   if (bench.length > 0) {
     curY -= rowGap;
     curY += 20;
-    ctx.fillStyle = '#14171e';
+    ctx.fillStyle = '#1a1325';
     drawRoundedRect(ctx, pad, curY, W - pad * 2, benchH, 12);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(216, 208, 189, 0.22)';
+    ctx.strokeStyle = 'rgba(230, 189, 122, 0.24)';
     ctx.stroke();
 
-    ctx.fillStyle = '#d8d0bd';
+    ctx.fillStyle = '#e6bd7a';
     ctx.font = '700 18px Rajdhani, system-ui, sans-serif';
     ctx.fillText(`BENCH / SUBS (${bench.length})`, pad + 22, curY + 30);
 
-    ctx.fillStyle = '#cfd6e0';
+    ctx.fillStyle = '#d6cbe6';
     ctx.font = '500 18px Inter, system-ui, sans-serif';
     ctx.fillText(bench.map((p) => p.name).join('   •   '), pad + 22, curY + 58);
     curY += benchH;
@@ -321,24 +321,24 @@ export async function exportTeamCardPNG({
   // Map schedule section
   if (schedule.length > 0) {
     curY += 20;
-    ctx.fillStyle = '#11151b';
+    ctx.fillStyle = '#150f20';
     drawRoundedRect(ctx, pad, curY, W - pad * 2, scheduleH, 12);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(140, 236, 255, 0.22)';
+    ctx.strokeStyle = 'rgba(182, 120, 255, 0.28)';
     ctx.stroke();
 
-    ctx.fillStyle = '#8cecff';
+    ctx.fillStyle = '#b678ff';
     ctx.font = '700 18px Rajdhani, system-ui, sans-serif';
     ctx.fillText('SF LEGENDS MAP SCHEDULE', pad + 22, curY + 32);
 
     let sy = curY + 62;
     for (const stage of schedule) {
-      ctx.fillStyle = '#e7ecf2';
+      ctx.fillStyle = '#f1ebf8';
       ctx.font = '700 18px Rajdhani, system-ui, sans-serif';
       const label = `${stage.label} (${stage.format}):`;
       ctx.fillText(label, pad + 22, sy);
 
-      ctx.fillStyle = '#a8b4c4';
+      ctx.fillStyle = '#b3a6c4';
       ctx.font = '500 18px Inter, system-ui, sans-serif';
       ctx.fillText(stage.maps.join('  •  '), pad + 220, sy);
       sy += 36;
@@ -346,7 +346,7 @@ export async function exportTeamCardPNG({
   }
 
   // Footer
-  ctx.fillStyle = '#6f7b8a';
+  ctx.fillStyle = '#8a7f9c';
   ctx.font = '600 15px "JetBrains Mono", monospace';
   ctx.fillText('CROWZERO SHUFFLE • GENERATED FOR CLAN SCRIMS', pad, H - 28);
 

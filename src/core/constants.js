@@ -9,11 +9,11 @@ export const ROLE_WEIGHTS = {
 };
 
 export const ROLE_COLORS = {
-  Sniper: '#8cecff',
-  'TIER 1': '#e0c98d',
-  'TIER 2': '#c6d0dc',
-  'TIER 3': '#7fa6b8',
-  'TIER 4': '#9298a4',
+  Sniper: '#c084fc',
+  'TIER 1': '#e6bd7a',
+  'TIER 2': '#d6cbe6',
+  'TIER 3': '#a58cc4',
+  'TIER 4': '#968ca8',
 };
 
 export const ROLE_SHORT = {

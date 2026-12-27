@@ -45,12 +45,12 @@ export function renderRosterView(container, { navigate }) {
       <div class="stack">
         <div class="page-head">
           <div class="page-title-group">
-            <span class="page-eyebrow">Crowzero Clan • Module A</span>
+            <span class="page-eyebrow">Crowzero Clan</span>
             <h1 class="page-title">Clan Roster</h1>
             <p class="page-desc">Manage active SF Legends members, assign roles, and toggle AFK without deleting anyone.</p>
           </div>
           <div class="head-actions">
-            <button type="button" class="btn btn-bone btn-sm" id="btn-load-sample">Load 10 Sample</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-load-sample">Load 10 Sample</button>
             <button type="button" class="btn btn-sm" id="btn-go-arena">Go to Arena →</button>
             ${
               roster.length > 0

@@ -104,6 +104,29 @@ function mountView() {
   }
 }
 
+const SPLASH_DURATION_MS = 2500;
+const SPLASH_FADE_MS = 500;
+
+function initSplash() {
+  const splash = document.getElementById('splash-screen');
+  if (!splash) return;
+
+  document.body.classList.add('splash-active');
+  let removed = false;
+  const removeSplash = () => {
+    if (removed) return;
+    removed = true;
+    splash.remove();
+  };
+
+  window.setTimeout(() => {
+    splash.classList.add('is-leaving');
+    document.body.classList.remove('splash-active');
+    splash.addEventListener('transitionend', removeSplash, { once: true });
+    window.setTimeout(removeSplash, SPLASH_FADE_MS);
+  }, SPLASH_DURATION_MS);
+}
+
 function initSaveIndicator() {
   const el = document.getElementById('save-indicator');
   const label = el.querySelector('.save-label');
@@ -119,6 +142,7 @@ function initSaveIndicator() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initSplash();
   initSaveIndicator();
   activeRoute = resolveRouteFromHash();
   mountView();

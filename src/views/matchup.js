@@ -46,7 +46,7 @@ export function renderMatchupView(container) {
       <div class="stack">
         <div class="page-head">
           <div class="page-title-group">
-            <span class="page-eyebrow">Crowzero Clan • Module D</span>
+            <span class="page-eyebrow">Crowzero Clan</span>
             <h1 class="page-title">Match Up Cups</h1>
             <p class="page-desc">Save multiple clan tournaments with custom team names, Challonge-style seeding, match scores, and standings.</p>
           </div>
@@ -75,7 +75,7 @@ export function renderMatchupView(container) {
                       <div>
                         <div class="row" style="gap:8px;">
                           <strong style="font-family:var(--font-ui);font-size:1.15rem;">${escapeHtml(cup.name)}</strong>
-                          <span class="badge ${done ? 'badge-bone' : 'badge-emerald'}">${done ? 'COMPLETED' : 'LIVE'}</span>
+                          <span class="badge ${done ? 'badge-gold' : 'badge-emerald'}">${done ? 'COMPLETED' : 'LIVE'}</span>
                         </div>
                         <div class="panel-sub" style="margin-top:3px;">
                           ${cup.teams.length} teams • ${cup.bracket?.slots || 0}-slot • ${formatDateStamp(cup.createdAt)}${champ ? ` • Champion: ${escapeHtml(champ.name)}` : ''}
@@ -193,7 +193,7 @@ export function renderMatchupView(container) {
               <span class="field-label">Add Teams (${draft.teams.length})</span>
               ${
                 arenaTeams.length >= 2
-                  ? `<button type="button" class="btn btn-bone btn-xs" id="btn-pull-arena">Pull Arena Squads (${arenaTeams.length})</button>`
+                  ? `<button type="button" class="btn btn-gold btn-xs" id="btn-pull-arena">Pull Arena Squads (${arenaTeams.length})</button>`
                   : ''
               }
             </div>
@@ -223,7 +223,7 @@ export function renderMatchupView(container) {
                     .map(
                       (t, i) => `
                       <span class="name-tag">
-                        <span style="color:var(--accent-frost);font-family:var(--font-mono);font-size:0.72rem;">#${i + 1}</span>
+                        <span style="color:var(--accent-violet);font-family:var(--font-mono);font-size:0.72rem;">#${i + 1}</span>
                         ${escapeHtml(t)}
                         <button type="button" data-cup-del-team="${i}" aria-label="Remove ${escapeHtml(t)}">×</button>
                       </span>
@@ -262,7 +262,7 @@ export function renderMatchupView(container) {
                       (st) => `
                       <div class="roster-row" style="padding:8px 12px;">
                         <span style="font-weight:600;">${escapeHtml(st.label)}</span>
-                        <span class="badge badge-frost">${st.format} • ${st.matchCount} match${st.matchCount > 1 ? 'es' : ''}</span>
+                        <span class="badge badge-violet">${st.format} • ${st.matchCount} match${st.matchCount > 1 ? 'es' : ''}</span>
                       </div>
                     `
                     )
@@ -475,7 +475,7 @@ export function renderMatchupView(container) {
                 champ
                   ? `
                   <div class="champion-banner">
-                    <img src="./assets/crowzero-logo.jpg" alt="Champion" class="champion-logo" />
+                    <img src="./assets/CROWZERO-LOGO.png" alt="Crowzero clan crest" class="champion-logo" />
                     <div>
                       <div class="champion-title">${escapeHtml(cup.name)} Champion</div>
                       <div class="champion-name">${escapeHtml(champ.name)}</div>
@@ -547,7 +547,7 @@ export function renderMatchupView(container) {
                             <td class="mono"><strong>${row.rankLabel}</strong></td>
                             <td>
                               <strong>${escapeHtml(row.name)}</strong>
-                              ${row.isChampion ? ` <span class="badge badge-bone">CHAMP</span>` : ''}
+                              ${row.isChampion ? ` <span class="badge badge-gold">CHAMP</span>` : ''}
                             </td>
                             <td class="mono">${row.wins} - ${row.losses}</td>
                             <td class="mono">${row.mapsWon} : ${row.mapsLost}</td>
@@ -576,7 +576,7 @@ export function renderMatchupView(container) {
                           <span class="badge" style="margin-left:6px;">${escapeHtml(s.format)}</span>
                         </div>
                         <div class="row" style="gap:6px;">
-                          ${s.maps.map((m, idx) => `<span class="badge badge-frost">G${idx + 1}: ${escapeHtml(m)}</span>`).join('')}
+                          ${s.maps.map((m, idx) => `<span class="badge badge-violet">G${idx + 1}: ${escapeHtml(m)}</span>`).join('')}
                         </div>
                       </div>
                     `

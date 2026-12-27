@@ -13,7 +13,7 @@ export function showToast(message, type = 'info', durationMs = 2800) {
       ? 'var(--accent-emerald)'
       : type === 'error'
         ? 'var(--accent-crimson)'
-        : 'var(--accent-frost)';
+        : 'var(--accent-violet)';
 
   const text = document.createElement('span');
   text.textContent = message;

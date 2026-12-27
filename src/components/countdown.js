@@ -16,13 +16,13 @@ export function runCountdown(seconds = 3, label = 'SHUFFLING SQUADS') {
     overlay.className = 'overlay';
     overlay.innerHTML = `
       <div class="countdown-card" role="dialog" aria-modal="true" aria-label="${escapeHtml(label)}">
-        <img src="./assets/crowzero-logo.jpg" alt="Crowzero" class="countdown-logo" />
+        <img src="./assets/CROWZERO-LOGO.png" alt="Crowzero clan crest" class="countdown-logo" />
         <div class="countdown-label">${escapeHtml(label)}</div>
         <div class="countdown-number" id="cd-num">${remaining}</div>
         <div class="panel-sub">Locking in the Crowzero lineup…</div>
         <div class="row" style="margin-top: 6px;">
           <button type="button" class="btn btn-ghost btn-sm" id="cd-cancel">Cancel</button>
-          <button type="button" class="btn btn-bone btn-sm" id="cd-skip">Reveal Now</button>
+          <button type="button" class="btn btn-gold btn-sm" id="cd-skip">Reveal Now</button>
         </div>
       </div>
     `;

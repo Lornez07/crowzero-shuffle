@@ -37,12 +37,12 @@ export function renderSettingsView(container) {
       <div class="stack">
         <div class="page-head">
           <div class="page-title-group">
-            <span class="page-eyebrow">Crowzero Clan • Module E</span>
+            <span class="page-eyebrow">Crowzero Clan</span>
             <h1 class="page-title">Settings &amp; Backup</h1>
             <p class="page-desc">Configure countdown timing, edit the SF Legends map pool, share JSON backups, and inspect local storage.</p>
           </div>
           <div class="head-actions">
-            <span class="badge badge-frost">Total Saved: ${(totalBytes / 1024).toFixed(1)} KB</span>
+            <span class="badge badge-violet">Total Saved: ${(totalBytes / 1024).toFixed(1)} KB</span>
           </div>
         </div>
 
@@ -79,7 +79,7 @@ export function renderSettingsView(container) {
             <p class="panel-sub">Share your Crowzero roster with other officers or back up all tournaments before clearing browser data.</p>
             <div class="row">
               <button type="button" class="btn btn-primary btn-sm" id="btn-export-all">Export All (JSON)</button>
-              <button type="button" class="btn btn-bone btn-sm" id="btn-export-roster">Export Roster Only</button>
+              <button type="button" class="btn btn-gold btn-sm" id="btn-export-roster">Export Roster Only</button>
             </div>
             <hr class="divider" />
             <div class="row" style="align-items:center;">
