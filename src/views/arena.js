@@ -12,7 +12,17 @@ import {
 } from '../core/shuffler.js';
 import { generateBracket, setMatchResult } from '../core/bracket.js';
 import { assignStageMaps, getActivePool } from '../core/maps.js';
-import { copyToClipboard, exportTeamCardPNG, formatDateStamp, formatTeamsText } from '../core/share.js';
+import {
+  cardFileName,
+  copyImageToClipboard,
+  copyToClipboard,
+  downloadBlob,
+  exportTeamCardPNG,
+  formatDateStamp,
+  formatTeamsText,
+  renderMapCardBlob,
+  renderTeamCardBlob,
+} from '../core/share.js';
 import { store } from '../core/store.js';
 import { runCountdown } from '../components/countdown.js';
 import { confirmDialog } from '../components/modal.js';
@@ -20,6 +30,32 @@ import { showToast } from '../components/toast.js';
 
 export function renderArenaView(container, { navigate }) {
   let showHistory = false;
+
+  /**
+   * Renders a share card to a PNG blob and copies it to the clipboard as an image.
+   * Falls back to downloading the PNG when the browser cannot write images to the clipboard.
+   */
+  async function copyCardImage(btn, { buildBlob, fileName, okMessage }) {
+    if (!btn || btn.disabled) return;
+    const originalLabel = btn.textContent.trim();
+    btn.disabled = true;
+    btn.textContent = 'Rendering…';
+    try {
+      const blob = await buildBlob();
+      const copied = await copyImageToClipboard(blob);
+      if (copied) {
+        showToast(okMessage, 'success');
+      } else {
+        downloadBlob(blob, fileName);
+        showToast('Image clipboard is not supported here — PNG downloaded instead.', 'info', 4500);
+      }
+    } catch (err) {
+      showToast(`Image copy failed: ${err.message}`, 'error', 4000);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+    }
+  }
 
   function renderBracketHTML(bracket, teams) {
     if (!bracket) return '';
@@ -262,8 +298,8 @@ export function renderArenaView(container, { navigate }) {
                   }
                 </div>
                 <div class="row">
-                  <button type="button" class="btn btn-sm" id="btn-copy-teams">Copy for GC</button>
-                  <button type="button" class="btn btn-gold btn-sm" id="btn-png-teams">Download PNG</button>
+                  <button type="button" class="btn btn-gold btn-sm" id="btn-copy-teams" title="Copy the lineup card as an image — paste directly in GC/Discord">Copy Image for GC</button>
+                  <button type="button" class="btn btn-sm" id="btn-png-teams">Download PNG</button>
                   <button type="button" class="btn btn-sm" id="btn-send-wheel">Send to Wheel</button>
                 </div>
               </div>
@@ -368,6 +404,11 @@ export function renderArenaView(container, { navigate }) {
               <p class="panel-sub">${remainingMaps} of ${activeMaps.length} active maps left before auto-reset. Tap a chip to toggle used status.</p>
             </div>
             <div class="row">
+              ${
+                hasMaps
+                  ? `<button type="button" class="btn btn-gold btn-sm" id="btn-copy-maps" title="Copy the assigned stage maps as an image — paste directly in GC/Discord">Copy Maps Image</button>`
+                  : ''
+              }
               ${hasBracket ? `<button type="button" class="btn btn-sm" id="btn-redraw-maps">Redraw Maps</button>` : ''}
               <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-rotation">Reset Rotation</button>
             </div>
@@ -617,17 +658,33 @@ export function renderArenaView(container, { navigate }) {
       });
     }
 
-    container.querySelector('#btn-copy-teams')?.addEventListener('click', async () => {
+    container.querySelector('#btn-copy-teams')?.addEventListener('click', async (e) => {
       const { arena } = store.getState();
-      const text = formatTeamsText({
-        teams: arena.teams,
-        bench: arena.bench,
-        mode: arena.mode,
-        schedule: arena.schedule,
-        createdAt: arena.lastShuffleAt,
+      await copyCardImage(e.currentTarget, {
+        buildBlob: () =>
+          renderTeamCardBlob({
+            teams: arena.teams,
+            bench: arena.bench,
+            mode: arena.mode,
+            schedule: arena.schedule,
+            createdAt: arena.lastShuffleAt,
+          }),
+        fileName: cardFileName('teams'),
+        okMessage: 'Lineup image copied! Paste it straight into GC/Discord.',
       });
-      const ok = await copyToClipboard(text);
-      showToast(ok ? 'Lineup copied! Ready to paste in GC/Discord.' : 'Copy failed.', ok ? 'success' : 'error');
+    });
+
+    container.querySelector('#btn-copy-maps')?.addEventListener('click', async (e) => {
+      const { arena } = store.getState();
+      await copyCardImage(e.currentTarget, {
+        buildBlob: () =>
+          renderMapCardBlob({
+            schedule: arena.schedule,
+            createdAt: arena.lastShuffleAt,
+          }),
+        fileName: cardFileName('maps'),
+        okMessage: 'Map image copied! Paste it straight into GC/Discord.',
+      });
     });
 
     container.querySelector('#btn-png-teams')?.addEventListener('click', async () => {

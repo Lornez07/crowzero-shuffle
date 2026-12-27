@@ -125,45 +125,59 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+function canvasToPngBlob(canvas) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error('Could not generate PNG image.'));
+    }, 'image/png');
+  });
+}
+
+export function cardFileName(kind = 'teams') {
+  const stamp = new Date().toISOString().slice(0, 10);
+  return `crowzero-${kind}-${stamp}.png`;
+}
+
+export function downloadBlob(blob, fileName) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 /**
- * Renders a crisp Crowzero-branded PNG lineup card and downloads or shares it.
+ * Copies a PNG blob to the system clipboard as an image (Chrome, Edge, Safari, Firefox 127+).
+ * Returns false when the browser/context does not allow image clipboard writes.
  */
-export async function exportTeamCardPNG({
-  teams = [],
-  bench = [],
-  mode = 'balanced',
-  schedule = [],
-  createdAt = null,
-  logoSrc = './assets/CROWZERO-LOGO.png',
-}) {
-  const W = 1200;
-  const pad = 48;
-  const colGap = 24;
-  const cols = teams.length === 1 ? 1 : 2;
-  const cardW = (W - pad * 2 - colGap * (cols - 1)) / cols;
-  const rowGap = 22;
-
-  const rowHeights = [];
-  for (let i = 0; i < teams.length; i += cols) {
-    let maxMembers = 0;
-    for (let c = 0; c < cols; c += 1) {
-      const t = teams[i + c];
-      if (t) maxMembers = Math.max(maxMembers, (t.members || []).length);
-    }
-    rowHeights.push(64 + maxMembers * 42 + 20);
+export async function copyImageToClipboard(blob) {
+  if (typeof navigator === 'undefined' || !navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
+    return false;
   }
+  try {
+    // Safari requires the ClipboardItem value to be a Promise<Blob>; Chromium/Firefox accept both.
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': Promise.resolve(blob) })]);
+    return true;
+  } catch {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
 
+/**
+ * Draws the shared obsidian background, border, emblem, header text, and divider.
+ * Returns the Y coordinate where card content should start.
+ */
+async function drawCardHeader(ctx, { W, H, pad, eyebrow, title, subtitle, logoSrc }) {
   const headerH = 190;
-  const teamsH = rowHeights.reduce((s, h) => s + h, 0) + Math.max(0, rowHeights.length - 1) * rowGap;
-  const benchH = bench.length > 0 ? 78 : 0;
-  const scheduleH = schedule.length > 0 ? 52 + schedule.length * 36 + 24 : 0;
-  const footerH = 56;
-  const H = pad + headerH + 20 + teamsH + (benchH ? benchH + 20 : 0) + (scheduleH ? scheduleH + 20 : 0) + footerH;
-
-  const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d');
 
   // Obsidian backdrop gradient
   const bg = ctx.createLinearGradient(0, 0, W, H);
@@ -208,16 +222,15 @@ export async function exportTeamCardPNG({
   const textX = logoX + logoSize + 30;
   ctx.fillStyle = '#e6bd7a';
   ctx.font = '700 18px Rajdhani, system-ui, sans-serif';
-  ctx.fillText('SF LEGENDS CLAN ARENA', textX, logoY + 34);
+  ctx.fillText(eyebrow, textX, logoY + 34);
 
   ctx.fillStyle = '#f1ebf8';
   ctx.font = '700 54px Cinzel, Georgia, serif';
-  ctx.fillText('CROWZERO', textX, logoY + 88);
+  ctx.fillText(title, textX, logoY + 88);
 
-  const modeLabel = mode === 'balanced' ? 'ROLE-BALANCED 5V5' : 'QUICK RANDOM SQUADS';
   ctx.fillStyle = '#9a8eb0';
   ctx.font = '600 20px Rajdhani, system-ui, sans-serif';
-  ctx.fillText(`${modeLabel}  •  ${formatDateStamp(createdAt).toUpperCase()}`, textX, logoY + 122);
+  ctx.fillText(subtitle, textX, logoY + 122);
 
   // Divider line
   const divY = pad + headerH - 12;
@@ -228,8 +241,68 @@ export async function exportTeamCardPNG({
   ctx.fillStyle = divGrad;
   ctx.fillRect(pad, divY, W - pad * 2, 2);
 
+  return { headerH, contentY: pad + headerH + 14 };
+}
+
+function drawCardFooter(ctx, W, H, pad) {
+  ctx.fillStyle = '#8a7f9c';
+  ctx.font = '600 15px "JetBrains Mono", monospace';
+  ctx.fillText('CROWZERO SHUFFLE • GENERATED FOR CLAN SCRIMS', pad, H - 28);
+}
+
+/**
+ * Renders the Crowzero-branded PNG lineup card and returns it as a Blob.
+ */
+export async function renderTeamCardBlob({
+  teams = [],
+  bench = [],
+  mode = 'balanced',
+  schedule = [],
+  createdAt = null,
+  logoSrc = './assets/CROWZERO-LOGO.png',
+}) {
+  const W = 1200;
+  const pad = 48;
+  const colGap = 24;
+  const cols = teams.length === 1 ? 1 : 2;
+  const cardW = (W - pad * 2 - colGap * (cols - 1)) / cols;
+  const rowGap = 22;
+
+  const rowHeights = [];
+  for (let i = 0; i < teams.length; i += cols) {
+    let maxMembers = 0;
+    for (let c = 0; c < cols; c += 1) {
+      const t = teams[i + c];
+      if (t) maxMembers = Math.max(maxMembers, (t.members || []).length);
+    }
+    rowHeights.push(64 + maxMembers * 42 + 20);
+  }
+
+  const headerH = 190;
+  const teamsH = rowHeights.reduce((s, h) => s + h, 0) + Math.max(0, rowHeights.length - 1) * rowGap;
+  const benchH = bench.length > 0 ? 78 : 0;
+  const scheduleH = schedule.length > 0 ? 52 + schedule.length * 36 + 24 : 0;
+  const footerH = 56;
+  const H = pad + headerH + 20 + teamsH + (benchH ? benchH + 20 : 0) + (scheduleH ? scheduleH + 20 : 0) + footerH;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  const modeLabel = mode === 'balanced' ? 'ROLE-BALANCED 5V5' : 'QUICK RANDOM SQUADS';
+  const { contentY } = await drawCardHeader(ctx, {
+    W,
+    H,
+    pad,
+    eyebrow: 'SF LEGENDS CLAN ARENA',
+    title: 'CROWZERO',
+    subtitle: `${modeLabel}  •  ${formatDateStamp(createdAt).toUpperCase()}`,
+    logoSrc,
+  });
+
   // Squad cards
-  let curY = pad + headerH + 14;
+  let curY = contentY;
   let teamIdx = 0;
   for (let r = 0; r < rowHeights.length; r += 1) {
     const h = rowHeights[r];
@@ -345,16 +418,17 @@ export async function exportTeamCardPNG({
     }
   }
 
-  // Footer
-  ctx.fillStyle = '#8a7f9c';
-  ctx.font = '600 15px "JetBrains Mono", monospace';
-  ctx.fillText('CROWZERO SHUFFLE • GENERATED FOR CLAN SCRIMS', pad, H - 28);
+  drawCardFooter(ctx, W, H, pad);
 
-  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-  if (!blob) throw new Error('Could not generate PNG image.');
+  return canvasToPngBlob(canvas);
+}
 
-  const stamp = new Date().toISOString().slice(0, 10);
-  const fileName = `crowzero-teams-${stamp}.png`;
+/**
+ * Renders a crisp Crowzero-branded PNG lineup card and downloads or shares it.
+ */
+export async function exportTeamCardPNG(opts) {
+  const blob = await renderTeamCardBlob(opts);
+  const fileName = cardFileName('teams');
 
   // Try native share on mobile when supported
   if (typeof navigator !== 'undefined' && typeof File !== 'undefined' && navigator.canShare) {
@@ -374,13 +448,161 @@ export async function exportTeamCardPNG({
     }
   }
 
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadBlob(blob, fileName);
   return { downloaded: true, fileName };
+}
+
+/**
+ * Renders a Crowzero-branded PNG card of the assigned stage maps (one card per stage)
+ * and returns it as a Blob.
+ */
+export async function renderMapCardBlob({
+  schedule = [],
+  createdAt = null,
+  logoSrc = './assets/CROWZERO-LOGO.png',
+}) {
+  if (!Array.isArray(schedule) || schedule.length === 0) {
+    throw new Error('Generate the bracket first to assign stage maps.');
+  }
+
+  const W = 1200;
+  const pad = 48;
+  const headerH = 190;
+  const footerH = 56;
+  const cardGap = 18;
+  const innerW = W - pad * 2;
+  const cardPadX = 22;
+  const maxRowW = innerW - cardPadX * 2;
+  const pillH = 38;
+  const pillGapX = 10;
+  const pillGapY = 10;
+  const pillPadX = 14;
+  const pillInnerGap = 9;
+
+  const measure = document.createElement('canvas').getContext('2d');
+  const prefixFont = '700 16px "JetBrains Mono", monospace';
+  const nameFont = '600 18px Inter, system-ui, sans-serif';
+
+  // Measure and wrap pills per stage so the canvas height fits every row.
+  const stages = schedule.map((stage) => {
+    const maps = Array.isArray(stage.maps) ? stage.maps : [];
+    const pills = maps.map((name, idx) => {
+      const prefix = `G${idx + 1}`;
+      measure.font = prefixFont;
+      const prefixW = measure.measureText(prefix).width;
+      measure.font = nameFont;
+      const nameW = measure.measureText(String(name)).width;
+      return { prefix, name: String(name), prefixW, nameW, width: Math.ceil(pillPadX + prefixW + pillInnerGap + nameW + pillPadX) };
+    });
+
+    const rows = [];
+    let row = [];
+    let rowW = 0;
+    for (const pill of pills) {
+      const add = row.length > 0 ? pillGapX + pill.width : pill.width;
+      if (row.length > 0 && rowW + add > maxRowW) {
+        rows.push(row);
+        row = [pill];
+        rowW = pill.width;
+      } else {
+        row.push(pill);
+        rowW += add;
+      }
+    }
+    if (row.length > 0) rows.push(row);
+
+    const pillRows = rows.length;
+    const h = pillRows > 0 ? 62 + pillRows * pillH + (pillRows - 1) * pillGapY + 22 : 62 + 36;
+    return { label: String(stage.label || 'Stage'), format: String(stage.format || ''), winTarget: stage.winTarget, rows, h };
+  });
+
+  const cardsH = stages.reduce((s, st) => s + st.h, 0) + (stages.length - 1) * cardGap;
+  const H = pad + headerH + 20 + cardsH + footerH;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  const dateStr = formatDateStamp(createdAt).toUpperCase();
+  const { contentY } = await drawCardHeader(ctx, {
+    W,
+    H,
+    pad,
+    eyebrow: 'SF LEGENDS CLAN ARENA',
+    title: 'MATCH MAPS',
+    subtitle: `SF LEGENDS MAP POOL  •  ${dateStr}`,
+    logoSrc,
+  });
+
+  let curY = contentY - 4;
+  stages.forEach((stage, stageIdx) => {
+    // Stage card surface
+    ctx.fillStyle = '#150f20';
+    drawRoundedRect(ctx, pad, curY, innerW, stage.h, 14);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(214, 192, 246, 0.16)';
+    ctx.lineWidth = 1.5;
+    drawRoundedRect(ctx, pad, curY, innerW, stage.h, 14);
+    ctx.stroke();
+
+    // Top accent bar (alternating violet / gold)
+    ctx.fillStyle = stageIdx % 2 === 0 ? '#b678ff' : '#e6bd7a';
+    ctx.fillRect(pad + 18, curY, 64, 3);
+
+    // Stage label
+    ctx.fillStyle = '#f1ebf8';
+    ctx.font = '700 27px Rajdhani, system-ui, sans-serif';
+    ctx.fillText(stage.label.toUpperCase(), pad + cardPadX, curY + 42);
+
+    // Format badge
+    if (stage.format) {
+      const badgeText = stage.winTarget ? `${stage.format}  •  FT${stage.winTarget}` : stage.format;
+      ctx.font = '700 16px "JetBrains Mono", monospace';
+      const bw = ctx.measureText(badgeText).width + 24;
+      ctx.fillStyle = 'rgba(182, 120, 255, 0.16)';
+      drawRoundedRect(ctx, pad + innerW - bw - 20, curY + 16, bw, 32, 6);
+      ctx.fill();
+      ctx.fillStyle = '#c79bff';
+      ctx.fillText(badgeText, pad + innerW - bw - 8, curY + 38);
+    }
+
+    if (stage.rows.length === 0) {
+      ctx.fillStyle = '#9a8eb0';
+      ctx.font = '500 18px Inter, system-ui, sans-serif';
+      ctx.fillText('No maps assigned to this stage.', pad + cardPadX, curY + 82);
+    } else {
+      let py = curY + 62;
+      for (const row of stage.rows) {
+        let px = pad + cardPadX;
+        for (const pill of row) {
+          ctx.fillStyle = '#1e1529';
+          drawRoundedRect(ctx, px, py, pill.width, pillH, 8);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(182, 120, 255, 0.26)';
+          ctx.lineWidth = 1.25;
+          drawRoundedRect(ctx, px, py, pill.width, pillH, 8);
+          ctx.stroke();
+
+          ctx.fillStyle = '#e6bd7a';
+          ctx.font = prefixFont;
+          ctx.fillText(pill.prefix, px + pillPadX, py + 25);
+
+          ctx.fillStyle = '#f1ebf8';
+          ctx.font = nameFont;
+          ctx.fillText(pill.name, px + pillPadX + pill.prefixW + pillInnerGap, py + 25);
+
+          px += pill.width + pillGapX;
+        }
+        py += pillH + pillGapY;
+      }
+    }
+
+    curY += stage.h + cardGap;
+  });
+
+  drawCardFooter(ctx, W, H, pad);
+
+  return canvasToPngBlob(canvas);
 }
