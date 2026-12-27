@@ -13,7 +13,7 @@ No schema changes. Splash state is DOM-only; no localStorage/sessionStorage keys
 
 ## API / Interface Design
 - `initSplash()` in `src/app.js` — no parameters, no return; idempotent guard if `#splash-screen` missing.
-- CSS classes: `.splash-screen`, `.splash-emblem`, `.splash-logo`, `.is-leaving`, `.app-bg-logo`, `body.splash-active`.
+- CSS classes: `.splash-screen`, `.splash-inner`, `.splash-emblem`, `.splash-logo`, `.splash-bar`, `.is-leaving`, `.app-bg-logo`, `body.splash-active`.
 - Class renames: `.badge-frost` → `.badge-violet`, `.badge-bone` → `.badge-gold`, `.btn-bone` → `.btn-gold`.
 
 ## Dependencies
