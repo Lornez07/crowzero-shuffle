@@ -45,7 +45,7 @@ Unchanged from the original build: `Cinzel` (display), `Rajdhani` (UI), `JetBrai
 ## Splash Screen
 
 - Full-viewport overlay shown on every load for **2.5 s**, then fades out (~420 ms).
-- Deep obsidian-violet radial backdrop, centered crest (max 260 px) with violet/gold glow, `CROWZERO` wordmark, `SF LEGENDS · SHUFFLE ARENA` tagline in gold, and a 2.5 s violet→gold progress bar.
+- Deep obsidian-violet radial backdrop with the centered crest only (max 260 px) and a violet/gold glow — no wordmark, tagline, or progress bar.
 - `role="status"`; body scroll locked while visible; respects `prefers-reduced-motion`.
 
 ## Banned List
