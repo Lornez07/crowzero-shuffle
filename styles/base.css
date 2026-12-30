@@ -15,7 +15,13 @@ body {
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* `clip` (not `hidden`) prevents sideways scrolling without creating a scroll
+     container, which would break the sticky header navigation. */
+  overflow-x: clip;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 12px);
 }
 
 body {
